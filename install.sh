@@ -40,7 +40,15 @@ if [ ! -f "$BINARY" ]; then
     exit 1
 fi
 
-echo -e "${BLUE}Installing Tree Todo...${NC}"
+# Clean up old installations
+echo -e "${BLUE}Cleaning up old installations...${NC}"
+rm -rf /opt/tree-todo /opt/todo-tree
+rm -f "$BIN_DIR/tree-todo" "$BIN_DIR/todo-tree"
+rm -f "$DESKTOP_FILE"
+rm -f "$ICON_DIR/tree-todo.png" "$ICON_DIR/todo-tree.png"
+echo ""
+
+echo -e "${BLUE}Installing Todo Tree...${NC}"
 echo ""
 
 # Create directories
@@ -50,12 +58,12 @@ mkdir -p "$ICON_DIR"
 
 # Copy binary
 echo -e "[2/6] Copying binary..."
-cp "$BINARY" "$INSTALL_DIR/tree-todo"
-chmod +x "$INSTALL_DIR/tree-todo"
+cp "$BINARY" "$INSTALL_DIR/todo-tree"
+chmod +x "$INSTALL_DIR/todo-tree"
 
 # Create symlink
 echo -e "[3/6] Creating symlink..."
-ln -sf "$INSTALL_DIR/tree-todo" "$BIN_DIR/tree-todo"
+ln -sf "$INSTALL_DIR/todo-tree" "$BIN_DIR/todo-tree"
 
 # Copy icon
 echo -e "[4/6] Installing icon..."
@@ -153,6 +161,8 @@ echo -e "${BLUE}How to run Todo Tree:${NC}"
 echo "  • Terminal:     ${GREEN}todo-tree &${NC}"
 echo "  • Menu:         Click 'Todo Tree' in applications"
 echo "  • Shortcut:     Press Super + M (if configured)"
+echo ""
+echo -e "${YELLOW}Note: The warning about webkit cache is normal and harmless.${NC}"
 echo ""
 echo -e "${BLUE}To uninstall:${NC}"
 echo "  ${YELLOW}sudo ./uninstall.sh${NC}"
